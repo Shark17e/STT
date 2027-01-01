@@ -1,8 +1,3 @@
-__pycache__/
-*.pyc
-*.pyo
-*.spec
-build/
-dist/
-*.egg-info/
-whisper-models/
+target/
+tinyasr-models/
+/STT.exe

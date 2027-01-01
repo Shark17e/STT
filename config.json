@@ -1,22 +1,19 @@
 {
   "hotkey": {
-    "modifiers": [
-      "win",
-      "shift"
-    ],
-    "key": "f23"
+    "modifiers": [],
+    "key": "copilot"
   },
-  "whisper": {
-    "model_size": "medium",
-    "model_dir": "whisper-models",
-    "device": "cpu",
-    "compute_type": "int8"
+  "tinyasr": {
+    "language": "it",
+    "model_dir": "tinyasr-models",
+    "threads": 0
   },
   "audio": {
     "sample_rate": 16000,
     "silence_threshold": 0.03,
     "silence_duration_sec": 1.5,
     "min_duration_sec": 0.5,
-    "max_duration_sec": 30
-  }
+    "max_duration_sec": 30.0
+  },
+  "mode": "push_live"
 }
