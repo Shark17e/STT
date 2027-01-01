@@ -1,5 +1,7 @@
 # STT - Dettatura Vocale Offline
 
+**Italiano** | [English](#english)
+
 Trascrivi la voce in testo con TinyASR (modello di Telegram, 100% locale) e incolla il risultato nella finestra attiva. Funziona interamente in system tray, senza finestre visibili. Scritto in Rust: un solo `STT.exe` da ~2 MB.
 
 ![Come si usa STT](docs/guida.png)
