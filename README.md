@@ -127,3 +127,21 @@ STT/
 ## Licenza
 
 MIT. TinyASR (motore e modelli) è Apache 2.0; Silero VAD è MIT.
+
+---
+
+## English
+
+**STT** is an offline speech-to-text dictation app for Windows written in Rust, powered by [TinyASR](https://github.com/dkaraush/tinyasr) (by Telegram, Apache-2.0). It covers 73 languages (94 codes including script/dialect variants); each ~30–38 MB language pack is downloaded automatically into `tinyasr-models/` next to the exe on first use.
+
+- Single ~2.4 MB `STT.exe`, no installer; lives in the system tray.
+- Global hotkey: `Ctrl+Shift+Space` by default, the Copilot key, or any key captured with _Tasto → Rileva tasto…_.
+- Four modes (tray menu → _Modalità_):
+  - **Push → paste at the end**: press, speak; stops after 1.5 s of silence, on second press or at 30 s, then transcribes the full recording and pastes it with Ctrl+V.
+  - **Push → live typing**: same stop rules, but words are typed into the active window and corrected in place as the model revises them (Telegram-style).
+  - **Continuous → paste every sentence**: press once to listen, press again to stop; each finalized sentence is pasted immediately with Ctrl+V.
+  - **Continuous → live typing**: press once to start/stop; live typing with in-place corrections.
+- Config: `config.json` next to the exe (hotkey, language, audio thresholds, `mode`); see the Italian sections above for details.
+- Build: `cargo build --release` (Rust + MSVC toolchain). Tests: `cargo test`.
+
+License: MIT. TinyASR engine and models are Apache-2.0; Silero VAD is MIT.
