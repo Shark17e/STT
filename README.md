@@ -36,6 +36,7 @@ Click destro sull'icona di STT nella system tray. Le prime tre righe mostrano so
 | **Modificatori** | Spunta i modificatori dell'hotkey: CTRL, SHIFT, ALT, WIN |
 | **Tasto** | Sceglie il tasto dell'hotkey (es. Space, F1-F12, Copilot) |
 | **Tasto → Rileva tasto...** | Cattura la combinazione premuta: una finestrella mostra in diretta i tasti (es. `Win+Shift+F23` o `Menu (tasto destro)`) e la salva come hotkey. `Esc` annulla |
+| **Avvia all'avvio di Windows** | Voce con spunta: se attiva, avvia STT automaticamente all'accesso dell'utente aggiungendo `STT` in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`; se disattivata rimuove la voce |
 | **Esci** | Termina il programma |
 
 ## Lingue e modelli
@@ -89,11 +90,14 @@ Tutte le impostazioni si cambiano dal **menu contestuale** della system tray (ve
     "min_duration_sec": 0.5,
     "max_duration_sec": 30
   },
-  "mode": "push_clipboard"
+  "mode": "push_clipboard",
+  "autostart": false
 }
 ```
 
 Valori di `mode`: `push_clipboard`, `push_live`, `continuous_clipboard`, `continuous_live`. I vecchi campi `output`/`listening` vengono convertiti automaticamente.
+
+`autostart: true` avvia STT all'accesso di Windows (stessa voce di menu **Avvia all'avvio di Windows**); all'avvio dell'app la voce di registro viene riallineata al valore di `autostart` (anche se sposti l'exe in un'altra cartella).
 
 `threads: 0` = usa tutti i core disponibili. I campi della vecchia sezione `whisper` vengono ignorati: un `config.json` esistente continua a funzionare.
 
@@ -113,6 +117,7 @@ STT/
 ├── build.rs               # Icona dell'exe (ThaSkull.ico)
 ├── src/
 │   ├── main.rs            # Avvio, loop tray, flusso registra → trascrivi/scrivi
+│   ├── autostart.rs       # Avvio automatico all'accesso (registro HKCU Run)
 │   ├── config.rs          # Caricamento/salvataggio config.json
 │   ├── hotkey.rs          # Hook globale tastiera (Copilot e hotkey generiche)
 │   ├── live.rs            # Dettatura live stile Telegram (provvisorio corretto sul posto)
@@ -182,11 +187,12 @@ Right-click the STT tray icon. The first three rows are read-only info: name (`D
 | **Modificatori** | Checks the hotkey modifiers: CTRL, SHIFT, ALT, WIN |
 | **Tasto** | Chooses the hotkey key (e.g. Space, F1-F12, Copilot) |
 | **Tasto → Rileva tasto...** | Captures the pressed combination: a small window shows keys live (e.g. `Win+Shift+F23` or `Menu (tasto destro)`) and saves it as the hotkey. `Esc` cancels |
+| **Avvia all'avvio di Windows** | Checkable item: when checked, starts STT automatically at user login by adding `STT` to `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`; when unchecked, removes it |
 | **Esci** | Quits the app |
 
 ### Configuration, Copilot key, build
 
-- Config: `config.json` next to the exe (hotkey, language, audio thresholds, `mode`). `mode` values: `push_clipboard`, `push_live`, `continuous_clipboard`, `continuous_live`; old `output`/`listening` fields are converted automatically. `threads: 0` uses all available cores.
+- Config: `config.json` next to the exe (hotkey, language, audio thresholds, `mode`, `autostart`). `mode` values: `push_clipboard`, `push_live`, `continuous_clipboard`, `continuous_live`; old `output`/`listening` fields are converted automatically. `autostart: true` starts STT at Windows login (same as **Avvia all'avvio di Windows** in the tray menu). `threads: 0` uses all available cores.
 - Copilot key: set _Tasto_ to `copilot` if it sends `Win+Shift+F23`; otherwise use _Tasto → Rileva tasto..._ and press it (it may appear as `Menu (tasto destro)`). No extra software (PowerToys/AutoHotkey) needed.
 - Privacy: audio and text stay on your PC, never saved or uploaded. Internet is used only to download models.
 - Build: `cargo build --release` (Rust + MSVC toolchain). Tests: `cargo test`.

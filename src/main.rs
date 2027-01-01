@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod autostart;
 mod config;
 mod hotkey;
 mod live;
@@ -298,6 +299,10 @@ fn main() {
         }
     };
 
+    if let Err(e) = autostart::set_enabled(cfg.autostart) {
+        eprintln!("Errore avvio automatico: {e}");
+    }
+
     let (ui_tx, ui_rx) = mpsc::channel();
     let shared = Arc::new(Shared {
         ui: ui_tx,
@@ -410,6 +415,22 @@ fn main() {
                     c.mode = m.to_string();
                     let _ = config::save(&shared.config_path, &c);
                 }
+                shared.rebuild_menu(&tray);
+            } else if id == "autostart" {
+                let mut c = shared.config.lock().unwrap();
+                let next = !c.autostart;
+                match autostart::set_enabled(next) {
+                    Ok(()) => {
+                        c.autostart = next;
+                        let _ = config::save(&shared.config_path, &c);
+                    }
+                    Err(e) => {
+                        eprintln!("Errore avvio automatico: {e}");
+                        let msg: String = format!("Avvio automatico: {e}").chars().take(60).collect();
+                        apply_ui(&tray, tray::UiMsg::Status(tray::Status::Error(msg)));
+                    }
+                }
+                drop(c);
                 shared.rebuild_menu(&tray);
             }
         }

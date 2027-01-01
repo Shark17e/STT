@@ -127,6 +127,7 @@ pub struct Config {
     pub tinyasr: TinyasrConfig,
     pub audio: AudioConfig,
     pub mode: String,
+    pub autostart: bool,
     #[serde(rename = "output", skip_serializing)]
     legacy_output: Option<LegacyOutput>,
     #[serde(rename = "listening", skip_serializing)]
@@ -140,6 +141,7 @@ impl Default for Config {
             tinyasr: TinyasrConfig::default(),
             audio: AudioConfig::default(),
             mode: "push_clipboard".into(),
+            autostart: false,
             legacy_output: None,
             legacy_listening: None,
         }
@@ -232,6 +234,7 @@ mod tests {
         assert_eq!(cfg.tinyasr.language, "it");
         assert_eq!(cfg.tinyasr.model_dir, "tinyasr-models");
         assert_eq!(cfg.effective_mode(), Mode::PushClipboard);
+        assert!(!cfg.autostart);
     }
 
     #[test]

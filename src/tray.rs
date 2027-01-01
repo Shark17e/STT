@@ -224,6 +224,15 @@ pub fn build_menu(cfg: &Config, base_dir: &Path) -> Menu {
     }
     let _ = menu.append(&key_menu);
 
+    let autostart_item = CheckMenuItem::with_id(
+        "autostart",
+        "Avvia all'avvio di Windows",
+        true,
+        cfg.autostart,
+        None,
+    );
+    let _ = menu.append(&autostart_item);
+
     let _ = menu.append(&PredefinedMenuItem::separator());
     let _ = menu.append(&MenuItem::with_id("exit", "Esci", true, None));
     menu
